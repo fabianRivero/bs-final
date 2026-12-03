@@ -7,7 +7,9 @@
 > **Note on language.** The assignment brief for this project is written in
 > Spanish, but the project itself is developed entirely in English: the game
 > content, the source code, the documentation and this README. Only the
-> planning document (`PLAN.md`, kept outside this repository) is in Spanish.
+> planning document (`docs/PLAN.md`) and the premise design sheet
+> (`docs/PREMISE.md`) are in Spanish; both are versioned here so that the
+> project survives the loss of the machine.
 > The section headings below are the English equivalents of the six literal
 > sub-points required by the assignment, so that the correspondence stays
 > unambiguous for the reviewer.
@@ -169,8 +171,16 @@ output for the tick arithmetic. `--format csv` emits the same data as CSV.
 godot --path game/
 ```
 
-The playable client reads `build/game_content.json`. Until that artefact is
-generated (planned in F3), the Godot side is a placeholder.
+If Godot is not on your `PATH`, the project expects the portable binary in the
+sibling `tools/godot/` directory, which is what the `Makefile` points at:
+
+```powershell
+& "..\tools\godot\Godot_v4.7.2-stable_win64_console.exe" --headless --path game --script res://tests/smoke_test.gd
+```
+
+The playable client reads `build/game_content.json`, produced by
+`python -m tools.export_web`. The committed `game/data/game_content.json` is a
+fixture export (`0.1.0-fixture`), not the authored content of the game.
 
 ### Run the Godot tests
 
